@@ -1,12 +1,28 @@
+export type ProductImage = {
+  source: keyof typeof productImages;
+  label: string;
+  kind: 'full' | 'detail-crop';
+  focus?: 'top' | 'center' | 'bottom';
+};
+
+export type ProductComment = {
+  id: string;
+  author: string;
+  text: string;
+  isSample: true;
+};
+
 export type Product = {
   id: number;
   name: string;
   brand: string;
   city: string;
   type: string;
-  image: keyof typeof productImages;
+  images: ProductImage[];
   note: string;
   description: string;
+  sellerNotes: string[];
+  comments: ProductComment[];
 };
 
 export const productImages = {
@@ -17,14 +33,134 @@ export const productImages = {
 };
 
 export const products: Product[] = [
-  { id: 1, name: 'The Silt Trouser', brand: 'Vera Studio', city: 'Jerusalem', type: 'Trousers', image: 'one', note: 'Soft structure, wide stride.', description: 'A generously cut trouser in midnight twill, made in a tiny Jerusalem studio for long walks and sharper plans.' },
-  { id: 2, name: 'Sunday Jacket', brand: 'Mitra', city: 'Haifa', type: 'Outerwear', image: 'two', note: 'A relaxed line in charcoal.', description: 'Mitra makes pieces with room for real life. This unlined jacket uses deadstock wool and a softened shoulder.' },
-  { id: 3, name: 'Riviera Dress', brand: 'Nawa', city: 'Bethlehem', type: 'Dresses', image: 'three', note: 'Washed red, fluid shape.', description: 'A hand-finished draped dress from Bethlehem, dyed in a faded terracotta that shifts with the light.' },
-  { id: 4, name: 'Cobalt Field Shirt', brand: 'Aman', city: 'Ramallah', type: 'Shirts', image: 'four', note: 'Made for layering.', description: 'Aman cuts cotton shirting with a generous gesture. This cobalt shirt has a soft collar and a considered uneven hem.' },
-  { id: 5, name: 'Stone Work Pant', brand: 'Vera Studio', city: 'Jerusalem', type: 'Trousers', image: 'two', note: 'Grounded, not rigid.', description: 'A cropped work pant in a cool stone hue, designed to wear often and develop a story.' },
-  { id: 6, name: 'Lightwell Coat', brand: 'Mitra', city: 'Haifa', type: 'Outerwear', image: 'one', note: 'Airy linen blend.', description: 'An easy coat in a breathable linen blend; an open invitation to throw it on and leave.' },
-  { id: 7, name: 'Quarry Top', brand: 'Nawa', city: 'Bethlehem', type: 'Shirts', image: 'three', note: 'A quiet uneven edge.', description: 'A sculpted everyday top in washed cotton with a gently offset neckline.' },
-  { id: 8, name: 'Blue Room Dress', brand: 'Aman', city: 'Ramallah', type: 'Dresses', image: 'four', note: 'Color with composure.', description: 'A fluid cotton dress with a strong color and no need for an occasion.' },
+  {
+    id: 1,
+    name: 'The Silt Trouser',
+    brand: 'Vera Studio',
+    city: 'Jerusalem',
+    type: 'Trousers',
+    images: [
+      { source: 'one', label: 'Full catalog view', kind: 'full' },
+      { source: 'one', label: 'Detail crop · upper construction', kind: 'detail-crop', focus: 'top' },
+      { source: 'one', label: 'Detail crop · fabric and finish', kind: 'detail-crop', focus: 'bottom' },
+    ],
+    note: 'Soft structure, wide stride.',
+    description: 'A generously cut trouser in midnight twill, made in a tiny Jerusalem studio for long walks and sharper plans.',
+    sellerNotes: ['Demo seller note: generous through the leg.', 'Demo seller note: midnight twill with a soft hand.'],
+    comments: [{ id: 'sample-1', author: 'Sample comment', text: 'How does the rise compare with the studio’s other trousers?', isSample: true }],
+  },
+  {
+    id: 2,
+    name: 'Sunday Jacket',
+    brand: 'Mitra',
+    city: 'Haifa',
+    type: 'Outerwear',
+    images: [
+      { source: 'two', label: 'Full catalog view', kind: 'full' },
+      { source: 'two', label: 'Detail crop · collar and shoulder', kind: 'detail-crop', focus: 'top' },
+      { source: 'two', label: 'Detail crop · hem and texture', kind: 'detail-crop', focus: 'bottom' },
+    ],
+    note: 'A relaxed line in charcoal.',
+    description: 'Mitra makes pieces with room for real life. This unlined jacket uses deadstock wool and a softened shoulder.',
+    sellerNotes: ['Demo seller note: unlined construction.', 'Demo seller note: designed with a relaxed shoulder.'],
+    comments: [],
+  },
+  {
+    id: 3,
+    name: 'Riviera Dress',
+    brand: 'Nawa',
+    city: 'Bethlehem',
+    type: 'Dresses',
+    images: [
+      { source: 'three', label: 'Full catalog view', kind: 'full' },
+      { source: 'three', label: 'Detail crop · neckline and drape', kind: 'detail-crop', focus: 'top' },
+      { source: 'three', label: 'Detail crop · color and movement', kind: 'detail-crop', focus: 'bottom' },
+    ],
+    note: 'Washed red, fluid shape.',
+    description: 'A hand-finished draped dress from Bethlehem, dyed in a faded terracotta that shifts with the light.',
+    sellerNotes: ['Demo seller note: hand-finished draped shape.', 'Demo seller note: faded terracotta tone may shift in different light.'],
+    comments: [],
+  },
+  {
+    id: 4,
+    name: 'Cobalt Field Shirt',
+    brand: 'Aman',
+    city: 'Ramallah',
+    type: 'Shirts',
+    images: [
+      { source: 'four', label: 'Full catalog view', kind: 'full' },
+      { source: 'four', label: 'Detail crop · collar', kind: 'detail-crop', focus: 'top' },
+      { source: 'four', label: 'Detail crop · uneven hem', kind: 'detail-crop', focus: 'bottom' },
+    ],
+    note: 'Made for layering.',
+    description: 'Aman cuts cotton shirting with a generous gesture. This cobalt shirt has a soft collar and a considered uneven hem.',
+    sellerNotes: ['Demo seller note: generous cut intended for layering.', 'Demo seller note: soft collar and uneven hem.'],
+    comments: [],
+  },
+  {
+    id: 5,
+    name: 'Stone Work Pant',
+    brand: 'Vera Studio',
+    city: 'Jerusalem',
+    type: 'Trousers',
+    images: [
+      { source: 'two', label: 'Full catalog view', kind: 'full' },
+      { source: 'two', label: 'Detail crop · waist and construction', kind: 'detail-crop', focus: 'top' },
+      { source: 'two', label: 'Detail crop · cropped hem', kind: 'detail-crop', focus: 'bottom' },
+    ],
+    note: 'Grounded, not rigid.',
+    description: 'A cropped work pant in a cool stone hue, designed to wear often and develop a story.',
+    sellerNotes: ['Demo seller note: cropped workwear-inspired shape.', 'Demo seller note: fabric is intended to soften with wear.'],
+    comments: [],
+  },
+  {
+    id: 6,
+    name: 'Lightwell Coat',
+    brand: 'Mitra',
+    city: 'Haifa',
+    type: 'Outerwear',
+    images: [
+      { source: 'one', label: 'Full catalog view', kind: 'full' },
+      { source: 'one', label: 'Detail crop · shoulder line', kind: 'detail-crop', focus: 'top' },
+      { source: 'one', label: 'Detail crop · linen-blend texture', kind: 'detail-crop', focus: 'bottom' },
+    ],
+    note: 'Airy linen blend.',
+    description: 'An easy coat in a breathable linen blend; an open invitation to throw it on and leave.',
+    sellerNotes: ['Demo seller note: breathable linen-blend construction.', 'Demo seller note: easy open shape.'],
+    comments: [],
+  },
+  {
+    id: 7,
+    name: 'Quarry Top',
+    brand: 'Nawa',
+    city: 'Bethlehem',
+    type: 'Shirts',
+    images: [
+      { source: 'three', label: 'Full catalog view', kind: 'full' },
+      { source: 'three', label: 'Detail crop · offset neckline', kind: 'detail-crop', focus: 'top' },
+      { source: 'three', label: 'Detail crop · washed cotton edge', kind: 'detail-crop', focus: 'bottom' },
+    ],
+    note: 'A quiet uneven edge.',
+    description: 'A sculpted everyday top in washed cotton with a gently offset neckline.',
+    sellerNotes: ['Demo seller note: washed cotton fabrication.', 'Demo seller note: gently offset neckline.'],
+    comments: [],
+  },
+  {
+    id: 8,
+    name: 'Blue Room Dress',
+    brand: 'Aman',
+    city: 'Ramallah',
+    type: 'Dresses',
+    images: [
+      { source: 'four', label: 'Full catalog view', kind: 'full' },
+      { source: 'four', label: 'Detail crop · neckline', kind: 'detail-crop', focus: 'top' },
+      { source: 'four', label: 'Detail crop · drape and color', kind: 'detail-crop', focus: 'bottom' },
+    ],
+    note: 'Color with composure.',
+    description: 'A fluid cotton dress with a strong color and no need for an occasion.',
+    sellerNotes: ['Demo seller note: fluid cotton shape.', 'Demo seller note: saturated cobalt color.'],
+    comments: [],
+  },
 ];
 
 export const cities = ['All cities', 'Jerusalem', 'Ramallah', 'Haifa', 'Bethlehem'];

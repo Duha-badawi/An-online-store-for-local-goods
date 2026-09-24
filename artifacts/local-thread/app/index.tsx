@@ -1,9 +1,9 @@
 import { Feather } from '@expo/vector-icons';
 import { Image } from 'expo-image';
+import { router } from 'expo-router';
 import React, { useMemo, useState } from 'react';
 import {
   FlatList,
-  Modal,
   Platform,
   Pressable,
   ScrollView,
@@ -51,8 +51,13 @@ function ProductCard({ item, onOpen }: { item: Product; onOpen: (item: Product) 
   const saved = isFavorite(item.id);
   return (
     <View style={styles.card}>
-      <Pressable onPress={() => onOpen(item)} style={({ pressed }) => [styles.photoWrap, { backgroundColor: colors.secondary }, pressed && styles.photoPressed]}>
-        <Image source={productImages[item.image]} style={styles.photo} contentFit="cover" transition={220} />
+      <Pressable
+        accessibilityLabel={`View details for ${item.name}`}
+        accessibilityRole="button"
+        onPress={() => onOpen(item)}
+        style={({ pressed }) => [styles.photoWrap, { backgroundColor: colors.secondary }, pressed && styles.photoPressed]}
+      >
+        <Image source={productImages[item.images[0].source]} style={styles.photo} contentFit="cover" transition={220} />
         <View style={[styles.cityTag, { backgroundColor: colors.paperOverlay }]}>
           <Text style={[styles.meta, { color: colors.foreground }]}>{item.city}</Text>
         </View>
@@ -65,49 +70,17 @@ function ProductCard({ item, onOpen }: { item: Product; onOpen: (item: Product) 
       >
         <Feather name="heart" size={17} color={saved ? colors.primary : colors.foreground} fill={saved ? colors.primary : 'transparent'} />
       </Pressable>
-      <Pressable onPress={() => onOpen(item)} style={({ pressed }) => [styles.productCopy, pressed && styles.pressed]}>
+      <Pressable
+        accessibilityLabel={`View details for ${item.name}`}
+        accessibilityRole="button"
+        onPress={() => onOpen(item)}
+        style={({ pressed }) => [styles.productCopy, pressed && styles.pressed]}
+      >
         <Text numberOfLines={2} style={[styles.productName, { color: colors.foreground }]}>{item.name}</Text>
         <Text numberOfLines={2} style={[styles.productNote, { color: colors.mutedForeground }]}>{item.brand} · {item.note}</Text>
         <Text style={[styles.garment, { color: colors.primary }]}>{item.type}</Text>
       </Pressable>
     </View>
-  );
-}
-
-function ProductDetail({ product, onClose }: { product: Product | null; onClose: () => void }) {
-  const colors = useColors();
-  const insets = useSafeAreaInsets();
-  const { isFavorite, toggleFavorite } = useFavorites();
-  if (!product) return null;
-  const saved = isFavorite(product.id);
-  return (
-    <Modal animationType="slide" visible transparent={false} onRequestClose={onClose}>
-      <View style={[styles.modal, { backgroundColor: colors.background, paddingTop: Math.max(insets.top, 12), paddingBottom: Math.max(insets.bottom, 18) }]}>
-        <Pressable accessibilityLabel="Close details" onPress={onClose} hitSlop={12} style={styles.close}>
-          <Feather name="x" size={24} color={colors.foreground} />
-        </Pressable>
-        <ScrollView contentContainerStyle={styles.modalScroll} showsVerticalScrollIndicator={false}>
-          <Image source={productImages[product.image]} style={[styles.detailImage, { backgroundColor: colors.secondary }]} contentFit="cover" transition={220} />
-          <View style={styles.detailCopy}>
-            <Text style={[styles.detailMeta, { color: colors.primary }]}>{product.city} · {product.type}</Text>
-            <Text style={[styles.detailTitle, { color: colors.foreground }]}>{product.name}</Text>
-            <Text style={[styles.detailBrand, { color: colors.foreground }]}>{product.brand}</Text>
-            <Text style={[styles.detailDescription, { color: colors.mutedForeground }]}>{product.description}</Text>
-            <View style={[styles.readOnlyNote, { borderColor: colors.border }]}>
-              <Feather name="info" size={15} color={colors.mutedForeground} />
-              <Text style={[styles.readOnlyText, { color: colors.mutedForeground }]}>Sample catalog · Product details only</Text>
-            </View>
-            <Pressable
-              onPress={() => toggleFavorite(product.id)}
-              style={({ pressed }) => [styles.saveButton, { backgroundColor: colors.foreground }, pressed && styles.buttonPressed]}
-            >
-              <Feather name="heart" size={17} color={colors.background} fill={saved ? colors.background : 'transparent'} />
-              <Text style={[styles.saveText, { color: colors.background }]}>{saved ? 'Saved to your edit' : 'Save to your edit'}</Text>
-            </Pressable>
-          </View>
-        </ScrollView>
-      </View>
-    </Modal>
   );
 }
 
@@ -119,7 +92,6 @@ export default function HomeScreen() {
   const [city, setCity] = useState('All cities');
   const [garment, setGarment] = useState('All pieces');
   const [query, setQuery] = useState('');
-  const [selected, setSelected] = useState<Product | null>(null);
   const columns = width >= 1000 ? 4 : width >= 700 ? 3 : 2;
   const webTop = Platform.OS === 'web' ? 67 : 0;
   const webBottom = Platform.OS === 'web' ? 34 : 0;
@@ -191,7 +163,12 @@ export default function HomeScreen() {
         key={columns}
         data={filtered}
         numColumns={columns}
-        renderItem={({ item }) => <ProductCard item={item} onOpen={setSelected} />}
+        renderItem={({ item }) => (
+          <ProductCard
+            item={item}
+            onOpen={(product) => router.push({ pathname: '/product/[id]', params: { id: String(product.id) } })}
+          />
+        )}
         keyExtractor={(item) => String(item.id)}
         ListHeaderComponent={header}
         columnWrapperStyle={styles.gridRow}
@@ -218,7 +195,6 @@ export default function HomeScreen() {
           </View>
         }
       />
-      <ProductDetail product={selected} onClose={() => setSelected(null)} />
     </View>
   );
 }
@@ -273,17 +249,4 @@ const styles = StyleSheet.create({
   resetText: { fontFamily: 'Manrope_800ExtraBold', fontSize: 11 },
   footer: { marginTop: 35, paddingTop: 17, borderTopWidth: StyleSheet.hairlineWidth, flexDirection: 'row', justifyContent: 'space-between', gap: 12 },
   footerText: { fontFamily: 'DMMono_400Regular', fontSize: 7, letterSpacing: 0.5 },
-  modal: { flex: 1 },
-  close: { alignSelf: 'flex-end', width: 48, height: 44, alignItems: 'center', justifyContent: 'center', marginRight: 8, zIndex: 2 },
-  modalScroll: { paddingBottom: 24 },
-  detailImage: { width: '100%', aspectRatio: 0.92 },
-  detailCopy: { paddingHorizontal: 24, paddingTop: 28 },
-  detailMeta: { fontFamily: 'DMMono_500Medium', fontSize: 10, letterSpacing: 0.8, textTransform: 'uppercase' },
-  detailTitle: { fontFamily: 'Fraunces_600SemiBold', fontSize: 38, lineHeight: 40, letterSpacing: -1.5, marginTop: 13 },
-  detailBrand: { fontFamily: 'Manrope_800ExtraBold', fontSize: 14, marginTop: 10 },
-  detailDescription: { fontFamily: 'Manrope_400Regular', fontSize: 14, lineHeight: 23, marginTop: 14 },
-  readOnlyNote: { flexDirection: 'row', gap: 9, alignItems: 'center', borderTopWidth: StyleSheet.hairlineWidth, paddingTop: 16, marginTop: 22 },
-  readOnlyText: { fontFamily: 'Manrope_500Medium', fontSize: 11 },
-  saveButton: { minHeight: 50, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10, marginTop: 24 },
-  saveText: { fontFamily: 'Manrope_800ExtraBold', fontSize: 12 },
 });
