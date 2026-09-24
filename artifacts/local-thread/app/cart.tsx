@@ -3,7 +3,6 @@ import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import React from 'react';
 import {
-  Alert,
   Platform,
   Pressable,
   ScrollView,
@@ -37,14 +36,6 @@ export default function CartScreen() {
     const product = products.find((entry) => entry.id === item.productId);
     return product ? [{ item, product }] : [];
   });
-
-  const requestCheckout = () => {
-    Alert.alert(
-      'Sign-in required',
-      'Secure sign-in must be configured before checkout can begin. No password or payment details are being collected yet. Your cart will stay saved.',
-      [{ text: 'Keep browsing', style: 'cancel' }, { text: 'OK' }],
-    );
-  };
 
   return (
     <View style={[styles.screen, { backgroundColor: colors.background, paddingTop: Math.max(insets.top, webTop) }]}>
@@ -155,14 +146,14 @@ export default function CartScreen() {
           <Text style={[styles.disclosure, { color: colors.mutedForeground }]}>Shipping and taxes would be calculated after secure sign-in is configured.</Text>
           <Pressable
             accessibilityRole="button"
-            onPress={requestCheckout}
+            onPress={() => router.push('/login')}
             style={({ pressed }) => [styles.checkout, { backgroundColor: colors.foreground }, pressed && styles.buttonPressed]}
             testID="checkout"
           >
             <Feather name="lock" size={16} color={colors.background} />
             <Text style={[styles.checkoutText, { color: colors.background }]}>Continue to secure sign-in</Text>
           </Pressable>
-          <Text style={[styles.authNote, { color: colors.mutedForeground }]}>Sign-in setup is pending. This app does not collect credentials or process orders or payments yet.</Text>
+          <Text style={[styles.authNote, { color: colors.mutedForeground }]}>Design preview only. Your cart stays saved while you explore the sign-in concept.</Text>
         </ScrollView>
       )}
     </View>

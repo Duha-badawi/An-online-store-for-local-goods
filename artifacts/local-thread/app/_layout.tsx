@@ -32,6 +32,7 @@ function RootLayoutNav() {
       <Stack.Screen name="index" />
       <Stack.Screen name="favorites" />
       <Stack.Screen name="cart" />
+      <Stack.Screen name="login" />
       <Stack.Screen name="product/[id]" />
     </Stack>
   );
