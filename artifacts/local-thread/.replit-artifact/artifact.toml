@@ -1,0 +1,24 @@
+kind = "mobile"
+previewPath = "/"
+title = "Local Thread"
+description = "A mobile clothing discovery app showcasing sample independent local brands, with combined city and garment filters, product details and saved favorites."
+version = "1.0.0"
+id = "artifacts/local-thread"
+router = "expo-domain"
+
+[[services]]
+name = "expo"
+ensurePreviewReachable = "/status"
+paths = [ "/" ]
+localPort = 25988
+
+[services.development]
+run = "pnpm --filter @workspace/local-thread run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/local-thread", "run", "build" ]
+run = [ "pnpm", "--filter", "@workspace/local-thread", "run", "serve" ]
+
+[services.env]
+PORT = "25988"
+BASE_PATH = "/"
