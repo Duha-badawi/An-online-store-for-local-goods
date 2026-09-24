@@ -13,6 +13,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useFavorites } from '@/context/FavoritesContext';
+import { useCart } from '@/context/CartContext';
 import { Product, productImages, products } from '@/data/catalog';
 import { useColors } from '@/hooks/useColors';
 
@@ -61,6 +62,7 @@ export default function FavoritesScreen() {
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   const { favorites, persistenceError } = useFavorites();
+  const { itemCount } = useCart();
   const savedProducts = useMemo(() => products.filter((product) => favorites.includes(product.id)), [favorites]);
   const columns = width >= 1000 ? 4 : width >= 700 ? 3 : 2;
   const webTop = Platform.OS === 'web' ? 67 : 0;
@@ -82,10 +84,16 @@ export default function FavoritesScreen() {
           <View style={[styles.brandDot, { backgroundColor: colors.primary }]} />
           <Text style={[styles.wordmark, { color: colors.foreground }]}>local thread</Text>
         </View>
-        <View style={styles.countBadge}>
-          <Feather name="heart" size={16} color={colors.primary} fill={colors.primary} />
-          <Text style={[styles.countBadgeText, { color: colors.foreground }]}>{savedProducts.length}</Text>
-        </View>
+        <Pressable
+          accessibilityLabel={`Open cart, ${itemCount} items`}
+          accessibilityRole="button"
+          onPress={() => router.push('/cart')}
+          style={({ pressed }) => [styles.countBadge, pressed && styles.pressed]}
+          testID="favorites-open-cart"
+        >
+          <Feather name="shopping-bag" size={16} color={colors.foreground} />
+          <Text style={[styles.countBadgeText, { color: colors.foreground }]}>{itemCount}</Text>
+        </Pressable>
       </View>
       {persistenceError ? (
         <View accessibilityRole="alert" style={[styles.storageError, { backgroundColor: colors.secondary }]}>

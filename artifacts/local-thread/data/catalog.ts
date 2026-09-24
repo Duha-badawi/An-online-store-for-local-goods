@@ -18,6 +18,7 @@ export type Product = {
   brand: string;
   city: string;
   type: string;
+  price: number;
   images: ProductImage[];
   note: string;
   description: string;
@@ -34,6 +35,8 @@ export const productImages = {
   six: require('../assets/images/local-thread-6.jpg'),
   seven: require('../assets/images/local-thread-7.jpg'),
   eight: require('../assets/images/local-thread-8.jpg'),
+  nine: require('../assets/images/local-thread-9.jpg'),
+  ten: require('../assets/images/local-thread-10.jpg'),
 };
 
 export const products: Product[] = [
@@ -43,6 +46,7 @@ export const products: Product[] = [
     brand: 'Vera Studio',
     city: 'Jerusalem',
     type: 'Trousers',
+    price: 148,
     images: [
       { source: 'one', label: 'Full catalog view', kind: 'full' },
       { source: 'one', label: 'Detail crop · upper construction', kind: 'detail-crop', focus: 'top' },
@@ -59,6 +63,7 @@ export const products: Product[] = [
     brand: 'Mitra',
     city: 'Haifa',
     type: 'Outerwear',
+    price: 220,
     images: [
       { source: 'two', label: 'Full catalog view', kind: 'full' },
       { source: 'two', label: 'Detail crop · collar and shoulder', kind: 'detail-crop', focus: 'top' },
@@ -75,6 +80,7 @@ export const products: Product[] = [
     brand: 'Nawa',
     city: 'Bethlehem',
     type: 'Dresses',
+    price: 184,
     images: [
       { source: 'three', label: 'Full catalog view', kind: 'full' },
       { source: 'three', label: 'Detail crop · neckline and drape', kind: 'detail-crop', focus: 'top' },
@@ -91,6 +97,7 @@ export const products: Product[] = [
     brand: 'Aman',
     city: 'Ramallah',
     type: 'Shirts',
+    price: 126,
     images: [
       { source: 'four', label: 'Full catalog view', kind: 'full' },
       { source: 'four', label: 'Detail crop · collar', kind: 'detail-crop', focus: 'top' },
@@ -107,6 +114,7 @@ export const products: Product[] = [
     brand: 'Vera Studio',
     city: 'Jerusalem',
     type: 'Trousers',
+    price: 142,
     images: [
       { source: 'five', label: 'Full catalog view', kind: 'full' },
       { source: 'five', label: 'Detail crop · waist and construction', kind: 'detail-crop', focus: 'top' },
@@ -123,6 +131,7 @@ export const products: Product[] = [
     brand: 'Mitra',
     city: 'Haifa',
     type: 'Outerwear',
+    price: 238,
     images: [
       { source: 'six', label: 'Full catalog view', kind: 'full' },
       { source: 'six', label: 'Detail crop · shoulder line', kind: 'detail-crop', focus: 'top' },
@@ -139,6 +148,7 @@ export const products: Product[] = [
     brand: 'Nawa',
     city: 'Bethlehem',
     type: 'Shirts',
+    price: 118,
     images: [
       { source: 'seven', label: 'Full catalog view', kind: 'full' },
       { source: 'seven', label: 'Detail crop · offset neckline', kind: 'detail-crop', focus: 'top' },
@@ -155,6 +165,7 @@ export const products: Product[] = [
     brand: 'Aman',
     city: 'Ramallah',
     type: 'Dresses',
+    price: 176,
     images: [
       { source: 'eight', label: 'Full catalog view', kind: 'full' },
       { source: 'eight', label: 'Detail crop · neckline', kind: 'detail-crop', focus: 'top' },
@@ -165,7 +176,41 @@ export const products: Product[] = [
     sellerNotes: ['Demo seller note: fluid cotton shape.', 'Demo seller note: saturated cobalt color.'],
     comments: [],
   },
+  {
+    id: 9,
+    name: 'Olive Courtyard Set',
+    brand: 'Saha Atelier',
+    city: 'Tulkarm',
+    type: 'Shirts',
+    price: 162,
+    images: [
+      { source: 'nine', label: 'Full catalog view', kind: 'full' },
+      { source: 'nine', label: 'Detail crop · woven overshirt', kind: 'detail-crop', focus: 'top' },
+      { source: 'nine', label: 'Detail crop · trouser drape', kind: 'detail-crop', focus: 'bottom' },
+    ],
+    note: 'Handwoven layers in field olive.',
+    description: 'A tactile utility overshirt and easy trouser pairing, cut in Tulkarm with a soft structure and generous movement.',
+    sellerNotes: ['Demo seller note: handwoven overshirt texture.', 'Demo seller note: relaxed layering proportions.'],
+    comments: [],
+  },
+  {
+    id: 10,
+    name: 'Citrus Shade Dress',
+    brand: 'Saha Atelier',
+    city: 'Tulkarm',
+    type: 'Dresses',
+    price: 198,
+    images: [
+      { source: 'ten', label: 'Full catalog view', kind: 'full' },
+      { source: 'ten', label: 'Detail crop · wrap neckline', kind: 'detail-crop', focus: 'top' },
+      { source: 'ten', label: 'Detail crop · indigo drape', kind: 'detail-crop', focus: 'bottom' },
+    ],
+    note: 'Deep indigo, quietly detailed.',
+    description: 'A fluid indigo wrap dress finished with restrained red stitching at the cuff, made for long afternoons and evening walks.',
+    sellerNotes: ['Demo seller note: adjustable wrap construction.', 'Demo seller note: subtle stitched cuff detail.'],
+    comments: [],
+  },
 ];
 
-export const cities = ['All cities', 'Jerusalem', 'Ramallah', 'Haifa', 'Bethlehem'];
+export const cities = ['All cities', 'Jerusalem', 'Ramallah', 'Haifa', 'Bethlehem', 'Tulkarm'];
 export const garmentTypes = ['All pieces', 'Shirts', 'Trousers', 'Dresses', 'Outerwear'];

@@ -13,6 +13,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useFavorites } from '@/context/FavoritesContext';
+import { useCart } from '@/context/CartContext';
 import { ProductImage, productImages, products } from '@/data/catalog';
 import { useColors } from '@/hooks/useColors';
 
@@ -61,6 +62,7 @@ export default function ProductDetailsScreen() {
   const product = products.find((item) => String(item.id) === rawId);
   const [activeImage, setActiveImage] = useState(0);
   const { isFavorite, toggleFavorite, persistenceError } = useFavorites();
+  const { addItem, itemCount, persistenceError: cartPersistenceError } = useCart();
   const webTop = Platform.OS === 'web' ? 67 : 0;
   const webBottom = Platform.OS === 'web' ? 34 : 0;
   const topInset = Math.max(insets.top, webTop);
@@ -117,17 +119,30 @@ export default function ProductDetailsScreen() {
           <Text numberOfLines={1} style={[styles.topTitleText, { color: colors.foreground }]}>{product.name}</Text>
           <Text style={[styles.topMeta, { color: colors.mutedForeground }]}>SAMPLE CATALOG</Text>
         </View>
-        <Pressable
-          accessibilityLabel={saved ? `Remove ${product.name} from saved` : `Save ${product.name}`}
-          accessibilityRole="button"
-          accessibilityState={{ selected: saved }}
-          hitSlop={10}
-          onPress={() => toggleFavorite(product.id)}
-          style={({ pressed }) => [styles.iconButton, pressed && styles.pressed]}
-          testID="detail-favorite"
-        >
-          <Feather name="heart" size={21} color={saved ? colors.primary : colors.foreground} fill={saved ? colors.primary : 'transparent'} />
-        </Pressable>
+        <View style={styles.topActions}>
+          <Pressable
+            accessibilityLabel={saved ? `Remove ${product.name} from saved` : `Save ${product.name}`}
+            accessibilityRole="button"
+            accessibilityState={{ selected: saved }}
+            hitSlop={6}
+            onPress={() => toggleFavorite(product.id)}
+            style={({ pressed }) => [styles.compactIconButton, pressed && styles.pressed]}
+            testID="detail-favorite"
+          >
+            <Feather name="heart" size={20} color={saved ? colors.primary : colors.foreground} fill={saved ? colors.primary : 'transparent'} />
+          </Pressable>
+          <Pressable
+            accessibilityLabel={`Open cart, ${itemCount} items`}
+            accessibilityRole="button"
+            hitSlop={6}
+            onPress={() => router.push('/cart')}
+            style={({ pressed }) => [styles.cartLink, pressed && styles.pressed]}
+            testID="detail-open-cart"
+          >
+            <Feather name="shopping-bag" size={20} color={colors.foreground} />
+            <Text style={[styles.cartCount, { color: colors.foreground }]}>{itemCount}</Text>
+          </Pressable>
+        </View>
       </View>
 
       <ScrollView
@@ -186,11 +201,12 @@ export default function ProductDetailsScreen() {
             <Text style={[styles.detailBrand, { color: colors.foreground }]}>{product.brand}</Text>
             <Text style={[styles.detailNote, { color: colors.ocean }]}>{product.note}</Text>
             <Text style={[styles.detailDescription, { color: colors.mutedForeground }]}>{product.description}</Text>
+            <Text style={[styles.detailPrice, { color: colors.foreground }]}>${product.price.toFixed(2)}</Text>
 
-            {persistenceError ? (
+            {persistenceError || cartPersistenceError ? (
               <View accessibilityRole="alert" style={[styles.storageError, { backgroundColor: colors.secondary }]}>
                 <Feather name="alert-circle" size={15} color={colors.primary} />
-                <Text style={[styles.storageErrorText, { color: colors.foreground }]}>{persistenceError}</Text>
+                <Text style={[styles.storageErrorText, { color: colors.foreground }]}>{persistenceError ?? cartPersistenceError}</Text>
               </View>
             ) : null}
 
@@ -211,6 +227,17 @@ export default function ProductDetailsScreen() {
                 </View>
               ))}
             </View>
+
+            <Pressable
+              accessibilityLabel={`Add ${product.name} to cart`}
+              accessibilityRole="button"
+              onPress={() => addItem(product.id)}
+              style={({ pressed }) => [styles.addButton, { backgroundColor: colors.primary }, pressed && styles.buttonPressed]}
+              testID="add-to-cart"
+            >
+              <Feather name="shopping-bag" size={18} color={colors.primaryForeground} />
+              <Text style={[styles.saveText, { color: colors.primaryForeground }]}>Add to cart · ${product.price.toFixed(2)}</Text>
+            </Pressable>
 
             <Pressable
               accessibilityRole="button"
@@ -269,6 +296,10 @@ const styles = StyleSheet.create({
     paddingBottom: 7,
   },
   iconButton: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
+  topActions: { flexDirection: 'row', alignItems: 'center' },
+  compactIconButton: { width: 38, height: 44, alignItems: 'center', justifyContent: 'center' },
+  cartLink: { minWidth: 42, height: 44, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 3 },
+  cartCount: { fontFamily: 'Manrope_700Bold', fontSize: 10 },
   topTitle: { flex: 1, minWidth: 0, alignItems: 'center', paddingBottom: 5 },
   topTitleText: { fontFamily: 'Manrope_800ExtraBold', fontSize: 13 },
   topMeta: { fontFamily: 'DMMono_500Medium', fontSize: 7, letterSpacing: 0.7, marginTop: 3 },
@@ -295,6 +326,7 @@ const styles = StyleSheet.create({
   detailBrand: { fontFamily: 'Manrope_800ExtraBold', fontSize: 14, marginTop: 11 },
   detailNote: { fontFamily: 'Fraunces_600SemiBold_Italic', fontSize: 19, lineHeight: 25, marginTop: 18 },
   detailDescription: { fontFamily: 'Manrope_400Regular', fontSize: 14, lineHeight: 23, marginTop: 13 },
+  detailPrice: { fontFamily: 'Manrope_800ExtraBold', fontSize: 16, marginTop: 17 },
   storageError: { flexDirection: 'row', alignItems: 'center', gap: 9, padding: 12, marginTop: 18 },
   storageErrorText: { flex: 1, fontFamily: 'Manrope_500Medium', fontSize: 11, lineHeight: 16 },
   demoNotice: { flexDirection: 'row', alignItems: 'center', gap: 10, padding: 13, marginTop: 22 },
@@ -306,6 +338,7 @@ const styles = StyleSheet.create({
   noteDot: { width: 5, height: 5, borderRadius: 3, marginTop: 7 },
   noteText: { flex: 1, fontFamily: 'Manrope_400Regular', fontSize: 13, lineHeight: 20 },
   saveButton: { minHeight: 52, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10, marginTop: 26 },
+  addButton: { minHeight: 54, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10, marginTop: 26 },
   saveText: { fontFamily: 'Manrope_800ExtraBold', fontSize: 12 },
   comment: { padding: 15 },
   commentHeading: { gap: 4, marginBottom: 8 },

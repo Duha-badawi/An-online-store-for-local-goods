@@ -15,6 +15,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useFavorites } from '@/context/FavoritesContext';
+import { useCart } from '@/context/CartContext';
 import { cities, garmentTypes, Product, productImages, products } from '@/data/catalog';
 import { useColors } from '@/hooks/useColors';
 
@@ -79,6 +80,7 @@ function ProductCard({ item, onOpen }: { item: Product; onOpen: (item: Product) 
         <Text numberOfLines={2} style={[styles.productName, { color: colors.foreground }]}>{item.name}</Text>
         <Text numberOfLines={2} style={[styles.productNote, { color: colors.mutedForeground }]}>{item.brand} · {item.note}</Text>
         <Text style={[styles.garment, { color: colors.primary }]}>{item.type}</Text>
+        <Text style={[styles.cardPrice, { color: colors.foreground }]}>${item.price.toFixed(2)}</Text>
       </Pressable>
     </View>
   );
@@ -89,6 +91,7 @@ export default function HomeScreen() {
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   const { favorites, persistenceError } = useFavorites();
+  const { itemCount } = useCart();
   const [city, setCity] = useState('All cities');
   const [garment, setGarment] = useState('All pieces');
   const [query, setQuery] = useState('');
@@ -113,16 +116,28 @@ export default function HomeScreen() {
           <View style={[styles.brandDot, { backgroundColor: colors.primary }]} />
           <Text style={[styles.wordmark, { color: colors.foreground }]}>local thread</Text>
         </View>
-        <Pressable
-          accessibilityLabel={`Open favorites, ${favorites.length} saved`}
-          accessibilityRole="button"
-          onPress={() => router.push('/favorites')}
-          style={({ pressed }) => [styles.savedCount, pressed && styles.pressed]}
-          testID="open-favorites"
-        >
-          <Feather name="heart" size={17} color={colors.foreground} />
-          <Text style={[styles.savedText, { color: colors.foreground }]}>{favorites.length}</Text>
-        </Pressable>
+        <View style={styles.navActions}>
+          <Pressable
+            accessibilityLabel={`Open favorites, ${favorites.length} saved`}
+            accessibilityRole="button"
+            onPress={() => router.push('/favorites')}
+            style={({ pressed }) => [styles.savedCount, pressed && styles.pressed]}
+            testID="open-favorites"
+          >
+            <Feather name="heart" size={17} color={colors.foreground} />
+            <Text style={[styles.savedText, { color: colors.foreground }]}>{favorites.length}</Text>
+          </Pressable>
+          <Pressable
+            accessibilityLabel={`Open cart, ${itemCount} items`}
+            accessibilityRole="button"
+            onPress={() => router.push('/cart')}
+            style={({ pressed }) => [styles.savedCount, pressed && styles.pressed]}
+            testID="open-cart"
+          >
+            <Feather name="shopping-bag" size={17} color={colors.foreground} />
+            <Text style={[styles.savedText, { color: colors.foreground }]}>{itemCount}</Text>
+          </Pressable>
+        </View>
       </View>
       {persistenceError ? (
         <View accessibilityRole="alert" style={[styles.storageError, { backgroundColor: colors.secondary }]}>
@@ -219,6 +234,7 @@ const styles = StyleSheet.create({
   brandDot: { width: 10, height: 10, borderRadius: 5 },
   wordmark: { fontFamily: 'Manrope_800ExtraBold', fontSize: 22, letterSpacing: -1.4 },
   savedCount: { flexDirection: 'row', alignItems: 'center', gap: 7, minWidth: 36, justifyContent: 'flex-end' },
+  navActions: { flexDirection: 'row', alignItems: 'center', gap: 14 },
   savedText: { fontFamily: 'Manrope_700Bold', fontSize: 13 },
   storageError: { minHeight: 40, flexDirection: 'row', alignItems: 'center', gap: 9, paddingHorizontal: 12 },
   storageErrorText: { flex: 1, fontFamily: 'Manrope_500Medium', fontSize: 11, lineHeight: 16 },
@@ -253,6 +269,7 @@ const styles = StyleSheet.create({
   productName: { fontFamily: 'Manrope_800ExtraBold', fontSize: 13, lineHeight: 18 },
   productNote: { fontFamily: 'Manrope_400Regular', fontSize: 10, lineHeight: 15, marginTop: 3 },
   garment: { fontFamily: 'DMMono_500Medium', fontSize: 8, letterSpacing: 0.7, textTransform: 'uppercase', marginTop: 6 },
+  cardPrice: { fontFamily: 'Manrope_800ExtraBold', fontSize: 11, marginTop: 6 },
   pressed: { opacity: 0.64 },
   buttonPressed: { opacity: 0.82, transform: [{ scale: 0.98 }] },
   empty: { alignItems: 'center', paddingHorizontal: 24, paddingVertical: 54, marginBottom: 20 },
