@@ -30,6 +30,10 @@ export const productImages = {
   two: require('../assets/images/local-thread-2.jpg'),
   three: require('../assets/images/local-thread-3.jpg'),
   four: require('../assets/images/local-thread-4.jpg'),
+  five: require('../assets/images/local-thread-5.jpg'),
+  six: require('../assets/images/local-thread-6.jpg'),
+  seven: require('../assets/images/local-thread-7.jpg'),
+  eight: require('../assets/images/local-thread-8.jpg'),
 };
 
 export const products: Product[] = [
@@ -104,9 +108,9 @@ export const products: Product[] = [
     city: 'Jerusalem',
     type: 'Trousers',
     images: [
-      { source: 'two', label: 'Full catalog view', kind: 'full' },
-      { source: 'two', label: 'Detail crop · waist and construction', kind: 'detail-crop', focus: 'top' },
-      { source: 'two', label: 'Detail crop · cropped hem', kind: 'detail-crop', focus: 'bottom' },
+      { source: 'five', label: 'Full catalog view', kind: 'full' },
+      { source: 'five', label: 'Detail crop · waist and construction', kind: 'detail-crop', focus: 'top' },
+      { source: 'five', label: 'Detail crop · cropped hem', kind: 'detail-crop', focus: 'bottom' },
     ],
     note: 'Grounded, not rigid.',
     description: 'A cropped work pant in a cool stone hue, designed to wear often and develop a story.',
@@ -120,9 +124,9 @@ export const products: Product[] = [
     city: 'Haifa',
     type: 'Outerwear',
     images: [
-      { source: 'one', label: 'Full catalog view', kind: 'full' },
-      { source: 'one', label: 'Detail crop · shoulder line', kind: 'detail-crop', focus: 'top' },
-      { source: 'one', label: 'Detail crop · linen-blend texture', kind: 'detail-crop', focus: 'bottom' },
+      { source: 'six', label: 'Full catalog view', kind: 'full' },
+      { source: 'six', label: 'Detail crop · shoulder line', kind: 'detail-crop', focus: 'top' },
+      { source: 'six', label: 'Detail crop · linen-blend texture', kind: 'detail-crop', focus: 'bottom' },
     ],
     note: 'Airy linen blend.',
     description: 'An easy coat in a breathable linen blend; an open invitation to throw it on and leave.',
@@ -136,9 +140,9 @@ export const products: Product[] = [
     city: 'Bethlehem',
     type: 'Shirts',
     images: [
-      { source: 'three', label: 'Full catalog view', kind: 'full' },
-      { source: 'three', label: 'Detail crop · offset neckline', kind: 'detail-crop', focus: 'top' },
-      { source: 'three', label: 'Detail crop · washed cotton edge', kind: 'detail-crop', focus: 'bottom' },
+      { source: 'seven', label: 'Full catalog view', kind: 'full' },
+      { source: 'seven', label: 'Detail crop · offset neckline', kind: 'detail-crop', focus: 'top' },
+      { source: 'seven', label: 'Detail crop · washed cotton edge', kind: 'detail-crop', focus: 'bottom' },
     ],
     note: 'A quiet uneven edge.',
     description: 'A sculpted everyday top in washed cotton with a gently offset neckline.',
@@ -152,9 +156,9 @@ export const products: Product[] = [
     city: 'Ramallah',
     type: 'Dresses',
     images: [
-      { source: 'four', label: 'Full catalog view', kind: 'full' },
-      { source: 'four', label: 'Detail crop · neckline', kind: 'detail-crop', focus: 'top' },
-      { source: 'four', label: 'Detail crop · drape and color', kind: 'detail-crop', focus: 'bottom' },
+      { source: 'eight', label: 'Full catalog view', kind: 'full' },
+      { source: 'eight', label: 'Detail crop · neckline', kind: 'detail-crop', focus: 'top' },
+      { source: 'eight', label: 'Detail crop · drape and color', kind: 'detail-crop', focus: 'bottom' },
     ],
     note: 'Color with composure.',
     description: 'A fluid cotton dress with a strong color and no need for an occasion.',

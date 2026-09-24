@@ -88,7 +88,7 @@ export default function HomeScreen() {
   const colors = useColors();
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
-  const { favorites } = useFavorites();
+  const { favorites, persistenceError } = useFavorites();
   const [city, setCity] = useState('All cities');
   const [garment, setGarment] = useState('All pieces');
   const [query, setQuery] = useState('');
@@ -113,11 +113,23 @@ export default function HomeScreen() {
           <View style={[styles.brandDot, { backgroundColor: colors.primary }]} />
           <Text style={[styles.wordmark, { color: colors.foreground }]}>local thread</Text>
         </View>
-        <View style={styles.savedCount}>
+        <Pressable
+          accessibilityLabel={`Open favorites, ${favorites.length} saved`}
+          accessibilityRole="button"
+          onPress={() => router.push('/favorites')}
+          style={({ pressed }) => [styles.savedCount, pressed && styles.pressed]}
+          testID="open-favorites"
+        >
           <Feather name="heart" size={17} color={colors.foreground} />
           <Text style={[styles.savedText, { color: colors.foreground }]}>{favorites.length}</Text>
-        </View>
+        </Pressable>
       </View>
+      {persistenceError ? (
+        <View accessibilityRole="alert" style={[styles.storageError, { backgroundColor: colors.secondary }]}>
+          <Feather name="alert-circle" size={15} color={colors.primary} />
+          <Text style={[styles.storageErrorText, { color: colors.foreground }]}>{persistenceError}</Text>
+        </View>
+      ) : null}
       <View style={styles.hero}>
         <Text style={[styles.eyebrow, { color: colors.primary }]}>A NEIGHBORHOOD EDIT · 04</Text>
         <Text style={[styles.heroTitle, { color: colors.foreground }]}>Wear what’s <Text style={{ color: colors.ocean, fontFamily: 'Fraunces_600SemiBold_Italic' }}>close</Text>{'\n'}to you.</Text>
@@ -208,6 +220,8 @@ const styles = StyleSheet.create({
   wordmark: { fontFamily: 'Manrope_800ExtraBold', fontSize: 22, letterSpacing: -1.4 },
   savedCount: { flexDirection: 'row', alignItems: 'center', gap: 7, minWidth: 36, justifyContent: 'flex-end' },
   savedText: { fontFamily: 'Manrope_700Bold', fontSize: 13 },
+  storageError: { minHeight: 40, flexDirection: 'row', alignItems: 'center', gap: 9, paddingHorizontal: 12 },
+  storageErrorText: { flex: 1, fontFamily: 'Manrope_500Medium', fontSize: 11, lineHeight: 16 },
   hero: { paddingTop: 42, paddingBottom: 30 },
   eyebrow: { fontFamily: 'DMMono_500Medium', fontSize: 10, letterSpacing: 0.9, marginBottom: 14 },
   heroTitle: { fontFamily: 'Fraunces_600SemiBold', fontSize: 52, lineHeight: 50, letterSpacing: -2.7 },

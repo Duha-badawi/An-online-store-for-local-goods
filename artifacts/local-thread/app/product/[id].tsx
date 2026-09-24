@@ -60,7 +60,7 @@ export default function ProductDetailsScreen() {
   const rawId = Array.isArray(id) ? id[0] : id;
   const product = products.find((item) => String(item.id) === rawId);
   const [activeImage, setActiveImage] = useState(0);
-  const { isFavorite, toggleFavorite } = useFavorites();
+  const { isFavorite, toggleFavorite, persistenceError } = useFavorites();
   const webTop = Platform.OS === 'web' ? 67 : 0;
   const webBottom = Platform.OS === 'web' ? 34 : 0;
   const topInset = Math.max(insets.top, webTop);
@@ -187,6 +187,13 @@ export default function ProductDetailsScreen() {
             <Text style={[styles.detailNote, { color: colors.ocean }]}>{product.note}</Text>
             <Text style={[styles.detailDescription, { color: colors.mutedForeground }]}>{product.description}</Text>
 
+            {persistenceError ? (
+              <View accessibilityRole="alert" style={[styles.storageError, { backgroundColor: colors.secondary }]}>
+                <Feather name="alert-circle" size={15} color={colors.primary} />
+                <Text style={[styles.storageErrorText, { color: colors.foreground }]}>{persistenceError}</Text>
+              </View>
+            ) : null}
+
             <View style={[styles.demoNotice, { backgroundColor: colors.secondary }]}>
               <Feather name="info" size={16} color={colors.primary} />
               <Text style={[styles.demoNoticeText, { color: colors.foreground }]}>
@@ -288,6 +295,8 @@ const styles = StyleSheet.create({
   detailBrand: { fontFamily: 'Manrope_800ExtraBold', fontSize: 14, marginTop: 11 },
   detailNote: { fontFamily: 'Fraunces_600SemiBold_Italic', fontSize: 19, lineHeight: 25, marginTop: 18 },
   detailDescription: { fontFamily: 'Manrope_400Regular', fontSize: 14, lineHeight: 23, marginTop: 13 },
+  storageError: { flexDirection: 'row', alignItems: 'center', gap: 9, padding: 12, marginTop: 18 },
+  storageErrorText: { flex: 1, fontFamily: 'Manrope_500Medium', fontSize: 11, lineHeight: 16 },
   demoNotice: { flexDirection: 'row', alignItems: 'center', gap: 10, padding: 13, marginTop: 22 },
   demoNoticeText: { flex: 1, fontFamily: 'Manrope_700Bold', fontSize: 10, lineHeight: 15 },
   section: { borderTopWidth: StyleSheet.hairlineWidth, paddingTop: 22, marginTop: 28 },
