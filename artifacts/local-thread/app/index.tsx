@@ -16,7 +16,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useFavorites } from '@/context/FavoritesContext';
 import { useCart } from '@/context/CartContext';
-import { cities, garmentTypes, Product, productImages, products } from '@/data/catalog';
+import { cities, garmentTypes, Product, productImages, products, westBankCities } from '@/data/catalog';
 import { useColors } from '@/hooks/useColors';
 
 function FilterRow({ values, active, onChange }: { values: string[]; active: string; onChange: (value: string) => void }) {
@@ -102,7 +102,8 @@ export default function HomeScreen() {
   const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase();
     return products.filter((product) =>
-      (city === 'All cities' || product.city === city)
+      westBankCities.includes(product.city)
+      && (city === 'All cities' || product.city === city)
       && (garment === 'All pieces' || product.type === garment)
       && (`${product.name} ${product.brand} ${product.city} ${product.type}`.toLowerCase().includes(needle))
     );
@@ -169,6 +170,7 @@ export default function HomeScreen() {
           />
           {!!query && <Pressable accessibilityLabel="Clear search" hitSlop={8} onPress={() => setQuery('')}><Feather name="x" size={17} color={colors.foreground} /></Pressable>}
         </View>
+        <Text style={[styles.eyebrow, { color: colors.primary }]}>WEST BANK CITIES</Text>
         <FilterRow values={cities} active={city} onChange={setCity} />
         <FilterRow values={garmentTypes} active={garment} onChange={setGarment} />
         {hasFilters && (

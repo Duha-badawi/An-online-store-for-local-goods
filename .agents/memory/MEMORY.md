@@ -1,0 +1,1 @@
+- [City scope](city-scope.md) — “west” means West Bank cities for the discovery filter.
