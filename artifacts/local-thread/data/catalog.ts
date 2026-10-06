@@ -212,6 +212,6 @@ export const products: Product[] = [
   },
 ];
 
-export const westBankCities = ['Ramallah', 'Bethlehem', 'Tulkarm'];
+export const westBankCities = ['Ramallah', 'Bethlehem', 'Tulkarm', 'Jenin', 'Hebron', 'Qalqilya'];
 export const cities = ['All cities', ...westBankCities];
 export const garmentTypes = ['All pieces', 'Shirts', 'Trousers', 'Dresses', 'Outerwear'];
