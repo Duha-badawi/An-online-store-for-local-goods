@@ -95,6 +95,8 @@ export default function HomeScreen() {
   const [city, setCity] = useState('All cities');
   const [garment, setGarment] = useState('All pieces');
   const [query, setQuery] = useState('');
+  const [pagination, setPagination] = useState({ filterKey: '', count: 8 });
+  const filterKey = JSON.stringify([city, garment, query]);
   const columns = width >= 1000 ? 4 : width >= 700 ? 3 : 2;
   const webTop = Platform.OS === 'web' ? 67 : 0;
   const webBottom = Platform.OS === 'web' ? 34 : 0;
@@ -108,6 +110,14 @@ export default function HomeScreen() {
       && (`${product.name} ${product.brand} ${product.city} ${product.type}`.toLowerCase().includes(needle))
     );
   }, [city, garment, query]);
+  const visibleCount = pagination.filterKey === filterKey ? pagination.count : 8;
+  const hasMore = visibleCount < filtered.length;
+  const loadMore = () => {
+    setPagination(current => ({
+      filterKey,
+      count: Math.min(filtered.length, (current.filterKey === filterKey ? current.count : 8) + 8),
+    }));
+  };
   const reset = () => { setCity('All cities'); setGarment('All pieces'); setQuery(''); };
 
   const header = (
@@ -115,7 +125,7 @@ export default function HomeScreen() {
       <View style={[styles.nav, { borderBottomColor: colors.border }]}>
         <View style={styles.wordmarkRow}>
           <View style={[styles.brandDot, { backgroundColor: colors.primary }]} />
-          <Text style={[styles.wordmark, { color: colors.foreground }]}>local thread</Text>
+          <Text style={[styles.wordmark, { color: colors.foreground }]}>شي ان فلسطين</Text>
         </View>
         <View style={styles.navActions}>
           <Pressable
@@ -190,7 +200,12 @@ export default function HomeScreen() {
     <View style={[styles.screen, { backgroundColor: colors.background, paddingTop: Math.max(insets.top, webTop) }]}>
       <FlatList
         key={columns}
-        data={filtered}
+        data={filtered.slice(0, visibleCount)}
+        onEndReached={hasMore ? loadMore : undefined}
+        onEndReachedThreshold={0.7}
+        initialNumToRender={8}
+        maxToRenderPerBatch={8}
+        windowSize={7}
         numColumns={columns}
         renderItem={({ item }) => (
           <ProductCard
@@ -203,7 +218,28 @@ export default function HomeScreen() {
         columnWrapperStyle={styles.gridRow}
         contentContainerStyle={[styles.content, { paddingBottom: Math.max(insets.bottom, webBottom) + 36 }]}
         showsVerticalScrollIndicator={false}
-        scrollEnabled={filtered.length > 0 || true}
+        scrollEnabled
+        ListFooterComponent={filtered.length > 0 ? (
+          <View style={{ paddingVertical: 28, alignItems: 'center', gap: 12 }}>
+            {hasMore ? (
+              <Pressable accessibilityRole="button" onPress={loadMore} testID="load-more-products"
+                style={[styles.resetButton, { backgroundColor: colors.foreground }]}>
+                <Text style={{ color: colors.background }}>عرض المزيد من الأزياء</Text>
+              </Pressable>
+            ) : (
+              <>
+                <Text style={{ color: colors.mutedForeground, textAlign: 'center', lineHeight: 22 }}>
+                  {hasFilters ? 'هذه كل القطع المطابقة لاختياراتك.' : 'شاهدت كل الأزياء المتاحة في الكتالوج التجريبي.'}
+                </Text>
+                {hasFilters && (
+                  <Pressable accessibilityRole="button" onPress={reset} style={styles.clearButton}>
+                    <Text style={{ color: colors.primary }}>استكشاف جميع المدن والأزياء</Text>
+                  </Pressable>
+                )}
+              </>
+            )}
+          </View>
+        ) : null}
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="on-drag"
         ListEmptyComponent={
@@ -215,12 +251,6 @@ export default function HomeScreen() {
             <Pressable onPress={reset} style={({ pressed }) => [styles.resetButton, { backgroundColor: colors.foreground }, pressed && styles.buttonPressed]}>
               <Text style={[styles.resetText, { color: colors.background }]}>Reset the catalog</Text>
             </Pressable>
-          </View>
-        }
-        ListFooterComponent={
-          <View style={[styles.footer, { borderTopColor: colors.border }]}>
-            <Text style={[styles.footerText, { color: colors.mutedForeground }]}>LOCAL THREAD · DEMO DISCOVERY CATALOG</Text>
-            <Text style={[styles.footerText, { color: colors.mutedForeground }]}>MADE AROUND THE CORNER</Text>
           </View>
         }
       />

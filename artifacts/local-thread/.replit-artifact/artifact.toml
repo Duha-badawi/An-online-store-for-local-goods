@@ -1,6 +1,6 @@
 kind = "mobile"
 previewPath = "/"
-title = "Local Thread"
+title = "شي ان فلسطين"
 description = "A mobile clothing discovery app showcasing sample independent local brands, with combined city and garment filters, product details and saved favorites."
 version = "1.0.0"
 id = "artifacts/local-thread"

@@ -82,7 +82,7 @@ export default function FavoritesScreen() {
         </Pressable>
         <View style={styles.wordmarkRow}>
           <View style={[styles.brandDot, { backgroundColor: colors.primary }]} />
-          <Text style={[styles.wordmark, { color: colors.foreground }]}>local thread</Text>
+          <Text style={[styles.wordmark, { color: colors.foreground }]}>شي ان فلسطين</Text>
         </View>
         <Pressable
           accessibilityLabel={`Open cart, ${itemCount} items`}

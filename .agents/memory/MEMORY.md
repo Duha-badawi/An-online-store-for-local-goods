@@ -1,1 +1,2 @@
 - [City scope](city-scope.md) — “west” means West Bank cities for the discovery filter.
+- [Catalog identity](catalog-identity.md) — Palestinian women in heritage clothing; distinct imagery rather than repeating items.

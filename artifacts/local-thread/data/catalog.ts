@@ -27,19 +27,37 @@ export type Product = {
 };
 
 export const productImages = {
-  one: require('../assets/images/local-thread-1.jpg'),
-  two: require('../assets/images/local-thread-2.jpg'),
-  three: require('../assets/images/local-thread-3.jpg'),
-  four: require('../assets/images/local-thread-4.jpg'),
-  five: require('../assets/images/local-thread-5.jpg'),
-  six: require('../assets/images/local-thread-6.jpg'),
-  seven: require('../assets/images/local-thread-7.jpg'),
-  eight: require('../assets/images/local-thread-8.jpg'),
-  nine: require('../assets/images/local-thread-9.jpg'),
-  ten: require('../assets/images/local-thread-10.jpg'),
+  one: require('../assets/images/heritage-1.jpg'),
+  two: require('../assets/images/heritage-2.jpg'),
+  three: require('../assets/images/heritage-3.jpg'),
+  four: require('../assets/images/heritage-4.jpg'),
+  five: require('../assets/images/heritage-5.jpg'),
+  six: require('../assets/images/heritage-6.jpg'),
+  seven: require('../assets/images/heritage-7.jpg'),
+  eight: require('../assets/images/heritage-8.jpg'),
+  nine: require('../assets/images/heritage-9.jpg'),
+  ten: require('../assets/images/heritage-10.jpg'),
+  eleven: require('../assets/images/heritage-11.jpg'),
+  twelve: require('../assets/images/heritage-12.jpg'),
+  thirteen: require('../assets/images/heritage-13.jpg'),
+  fourteen: require('../assets/images/heritage-14.jpg'),
+  fifteen: require('../assets/images/heritage-15.jpg'),
+  sixteen: require('../assets/images/heritage-16.jpg'),
+  seventeen: require('../assets/images/heritage-17.jpg'),
+  eighteen: require('../assets/images/heritage-18.jpg'),
+  nineteen: require('../assets/images/heritage-19.jpg'),
+  twenty: require('../assets/images/heritage-20.jpg'),
+  twentyOne: require('../assets/images/heritage-21.jpg'),
+  twentyTwo: require('../assets/images/heritage-22.jpg'),
+  twentyThree: require('../assets/images/heritage-23.jpg'),
+  twentyFour: require('../assets/images/heritage-24.jpg'),
+  twentyFive: require('../assets/images/heritage-25.jpg'),
+  twentySix: require('../assets/images/heritage-26.jpg'),
+  twentySeven: require('../assets/images/heritage-27.jpg'),
+  twentyEight: require('../assets/images/heritage-28.jpg'),
 };
 
-export const products: Product[] = [
+const baseProducts: Product[] = [
   {
     id: 1,
     name: 'The Silt Trouser',
@@ -212,6 +230,110 @@ export const products: Product[] = [
   },
 ];
 
+const additionalOutfits: Array<{
+  id: number; city: string; name: string; type: string; price: number;
+  brand: string; source: keyof typeof productImages; note: string; description: string;
+}> = [
+  { id: 11, city: 'Jenin', name: 'Orchard Linen Shirt', type: 'Shirts', price: 112, brand: 'Orchard Studio', source: 'eleven', note: 'Soft sage, easy linen.', description: 'Sample outfit: a sage green linen button-front shirt paired with ivory trousers.' },
+  { id: 12, city: 'Jenin', name: 'Harvest Pleated Trousers', type: 'Trousers', price: 138, brand: 'Orchard Studio', source: 'twelve', note: 'Rust tones, relaxed tailoring.', description: 'Sample outfit: rust brown wide-leg pleated trousers styled with a cream knit polo.' },
+  { id: 13, city: 'Hebron', name: 'Stonework Wool Jacket', type: 'Outerwear', price: 224, brand: 'Stonework Atelier', source: 'thirteen', note: 'Warm wool, defined shape.', description: 'Sample outfit: a burgundy cropped wool jacket paired with black straight-leg trousers.' },
+  { id: 14, city: 'Hebron', name: 'Cypress Belted Dress', type: 'Dresses', price: 184, brand: 'Stonework Atelier', source: 'fourteen', note: 'Forest green, fluid movement.', description: 'Sample outfit: a forest green long-sleeve belted dress styled with tan flats.' },
+  { id: 15, city: 'Qalqilya', name: 'Citrus Stripe Shirt', type: 'Shirts', price: 106, brand: 'Citrus House', source: 'fifteen', note: 'Sunlit stripes in cotton.', description: 'Sample outfit: a pale yellow and white striped cotton shirt paired with navy chinos.' },
+  { id: 16, city: 'Qalqilya', name: 'Garden Sand Coat', type: 'Outerwear', price: 218, brand: 'Citrus House', source: 'sixteen', note: 'A light layer for every day.', description: 'Sample outfit: a sand beige belted trench coat layered over a black outfit.' },
+];
+
+baseProducts.push(...additionalOutfits.map(({ source, ...outfit }): Product => ({
+  ...outfit,
+  images: [
+    { source, label: 'AI-generated sample outfit', kind: 'full' },
+    { source, label: 'Detail crop · upper styling', kind: 'detail-crop', focus: 'top' },
+    { source, label: 'Detail crop · lower styling', kind: 'detail-crop', focus: 'bottom' },
+  ],
+  sellerNotes: [
+    'Demo seller note: this outfit and brand are illustrative, not a real listing.',
+    'Sample price applies to the named garment; styling accessories are not included.',
+  ],
+  comments: [],
+})));
+
+const heritageStyles = [
+  ['ثوب الرمان', 'أسود بتطريز أحمر قرمزي'],
+  ['ثوب المساء', 'كحلي بتطريز مرجاني وعاجي'],
+  ['ثوب الدار', 'خمري بتطريز ذهبي وعاجي'],
+  ['ثوب الياسمين', 'عاجي بتطريز أحمر وأسود'],
+  ['ثوب البنفسج', 'بنفسجي داكن بتطريز وردي وذهبي'],
+  ['ثوب البحر', 'بترولي بتطريز نحاسي وكريمي'],
+  ['ثوب السرو', 'أسود بتطريز ذهبي وزمردي'],
+  ['ثوب السنابل', 'كريمي بتطريز خمري وأخضر'],
+  ['ثوب الزيتون', 'زيتي بتطريز أحمر وكريمي'],
+  ['ثوب الغروب', 'نيلي بتطريز برتقالي وأحمر'],
+  ['ثوب الحكاية', 'أسود بتطريز أحمر وأخضر'],
+  ['ثوب اللوز', 'عاجي بتطريز خمري ونيلي'],
+  ['ثوب الكرمة', 'خمري داكن بتطريز ذهبي وأسود'],
+  ['ثوب البستان', 'أخضر داكن بتطريز أحمر وذهبي'],
+  ['ثوب الورد', 'كحلي بتطريز وردي وكريمي'],
+  ['ثوب الأرض', 'طوبي بتطريز أسود وعاجي'],
+];
+
+// Stable IDs retain the existing saved items and cart quantities.
+export const products: Product[] = baseProducts.map((product, index) => {
+  const [name, note] = heritageStyles[index];
+  const source = product.images[0].source;
+  return {
+    ...product,
+    name,
+    note,
+    type: 'أثواب تراثية',
+    description: `ثوب فلسطيني تراثي ${note}، بأكمام طويلة وتطريز هندسي على الصدر والأكمام والتنورة. صورة مولّدة لعارضة فلسطينية ضمن كتالوج تجريبي، وليست صورة لمنتج معروض للبيع.`,
+    images: [
+      { source, label: 'صورة مولّدة · الثوب كاملاً', kind: 'full' },
+      { source, label: 'قصاصة من الصورة · تطريز الصدر', kind: 'detail-crop', focus: 'top' },
+      { source, label: 'قصاصة من الصورة · تطريز التنورة', kind: 'detail-crop', focus: 'bottom' },
+    ],
+    sellerNotes: [
+      'تصميم تجريبي مستوحى من التراث الفلسطيني؛ الصور مولّدة بالذكاء الاصطناعي.',
+      'المدينة للتصفية التجريبية، ولا تعني توثيق منشأ الثوب أو نسبة نقشته إلى مدينة بعينها.',
+      'السعر توضيحي للثوب فقط، ولا يشمل الإكسسوارات. لا تتوفر مشتريات فعلية.',
+    ],
+    comments: [],
+  };
+});
+
 export const westBankCities = ['Ramallah', 'Bethlehem', 'Tulkarm', 'Jenin', 'Hebron', 'Qalqilya'];
+const newHeritageStyles: Array<{ name: string; note: string; source: keyof typeof productImages }> = [
+  { name: 'ثوب الزهر', note: 'عاجي بتطريز أزرق', source: 'seventeen' },
+  { name: 'ثوب العنبر', note: 'أسود بتطريز برتقالي ومغرة', source: 'eighteen' },
+  { name: 'ثوب القمر', note: 'برقوقي بتطريز فضي وليلكي', source: 'nineteen' },
+  { name: 'ثوب الرمل', note: 'رملي بتطريز قرمزي وأسود', source: 'twenty' },
+  { name: 'ثوب الروضة', note: 'زمردي بتطريز عاجي ونحاسي', source: 'twentyOne' },
+  { name: 'ثوب الفيروز', note: 'خمري بتطريز فيروزي وكريمي', source: 'twentyTwo' },
+  { name: 'ثوب القمح', note: 'كحلي بزخارف قمح ذهبية', source: 'twentyThree' },
+  { name: 'ثوب الليلك', note: 'كريمي بتطريز بنفسجي', source: 'twentyFour' },
+  { name: 'ثوب الندى', note: 'فحمي بتطريز وردي وأخضر', source: 'twentyFive' },
+  { name: 'ثوب الزعفران', note: 'زعفراني بتطريز خمري وأخضر', source: 'twentySix' },
+  { name: 'ثوب السماء', note: 'أزرق رمادي بتطريز أبيض وأحمر', source: 'twentySeven' },
+  { name: 'ثوب المشمش', note: 'بني داكن بتطريز مشمشي وذهبي', source: 'twentyEight' },
+];
+products.push(...newHeritageStyles.map((style, index): Product => ({
+  id: 17 + index,
+  name: style.name,
+  brand: 'Heritage Studio · Demo',
+  city: westBankCities[index % westBankCities.length],
+  type: 'أثواب تراثية',
+  price: 160 + index * 6,
+  note: style.note,
+  description: `ثوب فلسطيني تراثي ${style.note}، بتطريز على الصدر والأكمام والتنورة. صورة مولّدة لتصميم تجريبي وليست منتجًا للبيع.`,
+  images: [
+    { source: style.source, label: 'صورة مولّدة · الثوب كاملاً', kind: 'full' },
+    { source: style.source, label: 'قصاصة من الصورة · تطريز الصدر', kind: 'detail-crop', focus: 'top' },
+    { source: style.source, label: 'قصاصة من الصورة · تطريز التنورة', kind: 'detail-crop', focus: 'bottom' },
+  ],
+  sellerNotes: [
+    'تصميم وصورة مولّدان للتجربة فقط. السعر توضيحي ولا تتوفر مشتريات فعلية.',
+    'المدينة للتصفية التجريبية وليست توثيقًا لمنشأ التطريز.',
+  ],
+  comments: [],
+})));
+
 export const cities = ['All cities', ...westBankCities];
-export const garmentTypes = ['All pieces', 'Shirts', 'Trousers', 'Dresses', 'Outerwear'];
+export const garmentTypes = ['All pieces', 'أثواب تراثية'];
