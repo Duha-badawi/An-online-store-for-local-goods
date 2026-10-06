@@ -16,7 +16,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useFavorites } from '@/context/FavoritesContext';
 import { useCart } from '@/context/CartContext';
-import { cities, garmentTypes, Product, productImages, products, westBankCities } from '@/data/catalog';
+import { cities, garmentTypes, Product, productImages, products, shops, westBankCities } from '@/data/catalog';
 import { useColors } from '@/hooks/useColors';
 
 function FilterRow({ values, active, onChange }: { values: string[]; active: string; onChange: (value: string) => void }) {
@@ -94,22 +94,24 @@ export default function HomeScreen() {
   const { itemCount } = useCart();
   const [city, setCity] = useState('All cities');
   const [garment, setGarment] = useState('All pieces');
+  const [shop, setShop] = useState('كل المحلات');
   const [query, setQuery] = useState('');
   const [pagination, setPagination] = useState({ filterKey: '', count: 8 });
-  const filterKey = JSON.stringify([city, garment, query]);
+  const filterKey = JSON.stringify([city, garment, shop, query]);
   const columns = width >= 1000 ? 4 : width >= 700 ? 3 : 2;
   const webTop = Platform.OS === 'web' ? 67 : 0;
   const webBottom = Platform.OS === 'web' ? 34 : 0;
-  const hasFilters = city !== 'All cities' || garment !== 'All pieces' || query.trim().length > 0;
+  const hasFilters = city !== 'All cities' || garment !== 'All pieces' || shop !== 'كل المحلات' || query.trim().length > 0;
   const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase();
     return products.filter((product) =>
       westBankCities.includes(product.city)
       && (city === 'All cities' || product.city === city)
       && (garment === 'All pieces' || product.type === garment)
+      && (shop === 'كل المحلات' || product.brand === shop)
       && (`${product.name} ${product.brand} ${product.city} ${product.type}`.toLowerCase().includes(needle))
     );
-  }, [city, garment, query]);
+  }, [city, garment, shop, query]);
   const visibleCount = pagination.filterKey === filterKey ? pagination.count : 8;
   const hasMore = visibleCount < filtered.length;
   const loadMore = () => {
@@ -118,7 +120,7 @@ export default function HomeScreen() {
       count: Math.min(filtered.length, (current.filterKey === filterKey ? current.count : 8) + 8),
     }));
   };
-  const reset = () => { setCity('All cities'); setGarment('All pieces'); setQuery(''); };
+  const reset = () => { setCity('All cities'); setGarment('All pieces'); setShop('كل المحلات'); setQuery(''); };
 
   const header = (
     <>
@@ -182,7 +184,10 @@ export default function HomeScreen() {
         </View>
         <Text style={[styles.eyebrow, { color: colors.primary }]}>WEST BANK CITIES</Text>
         <FilterRow values={cities} active={city} onChange={setCity} />
+        <Text style={[styles.eyebrow, { color: colors.primary }]}>نوع القطعة</Text>
         <FilterRow values={garmentTypes} active={garment} onChange={setGarment} />
+        <Text style={[styles.eyebrow, { color: colors.primary }]}>المحلات · أسماء تجريبية</Text>
+        <FilterRow values={['كل المحلات', ...shops]} active={shop} onChange={setShop} />
         {hasFilters && (
           <Pressable onPress={reset} style={({ pressed }) => [styles.clearButton, pressed && styles.pressed]} testID="reset-filters">
             <Text style={[styles.clearText, { color: colors.primary }]}>Clear edit</Text>

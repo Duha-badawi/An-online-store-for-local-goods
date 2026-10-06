@@ -55,6 +55,14 @@ export const productImages = {
   twentySix: require('../assets/images/heritage-26.jpg'),
   twentySeven: require('../assets/images/heritage-27.jpg'),
   twentyEight: require('../assets/images/heritage-28.jpg'),
+  agal: require('../assets/images/category-agal.jpg'),
+  qumbaz: require('../assets/images/category-qumbaz.jpg'),
+  blouse: require('../assets/images/category-blouse.jpg'),
+  trousers: require('../assets/images/category-trousers.jpg'),
+  skirt: require('../assets/images/category-skirt.jpg'),
+  bag: require('../assets/images/category-bag.jpg'),
+  jacket: require('../assets/images/category-jacket.jpg'),
+  vest: require('../assets/images/category-vest.jpg'),
 };
 
 const baseProducts: Product[] = [
@@ -335,5 +343,49 @@ products.push(...newHeritageStyles.map((style, index): Product => ({
   comments: [],
 })));
 
+const categoryProducts: Array<{
+  name: string; type: string; source: keyof typeof productImages; note: string; price: number;
+}> = [
+  { name: 'عقال أسود مجدول', type: 'عقال', source: 'agal', note: 'حلقتان سوداوان بتصميم تراثي', price: 28 },
+  { name: 'قمباز مخطط بحزام', type: 'قمباز', source: 'qumbaz', note: 'قمباز طويل بخطوط خمرية وذهبية', price: 185 },
+  { name: 'بلوزة بتطريز أحمر', type: 'بلايز', source: 'blouse', note: 'بلوزة عاجية بأكمام طويلة وتفاصيل تطريز', price: 68 },
+  { name: 'بنطلون زيتي واسع', type: 'بناطيل', source: 'trousers', note: 'قصة واسعة بلون زيتي', price: 82 },
+  { name: 'تنورة خمرية مطرزة', type: 'تنانير', source: 'skirt', note: 'تنورة طويلة بتطريز هندسي عند الحافة', price: 96 },
+  { name: 'شنطة كتف مطرزة', type: 'شنط', source: 'bag', note: 'شنطة سوداء بلوحة تطريز حمراء', price: 54 },
+  { name: 'جاكيت كحلي مطرز', type: 'جاكيتات', source: 'jacket', note: 'جاكيت بأزرار وتفاصيل تطريز قرمزية', price: 125 },
+  { name: 'سترة تراثية بلا أكمام', type: 'ستر', source: 'vest', note: 'سترة سوداء بحواف مطرزة بالأحمر والكريمي', price: 88 },
+];
+
+products.push(...categoryProducts.map((item, index): Product => ({
+  id: 29 + index,
+  name: item.name,
+  type: item.type,
+  brand: 'Demo collection',
+  city: westBankCities[index % westBankCities.length],
+  price: item.price,
+  note: item.note,
+  description: `${item.note}. القطعة المسماة فقط مشمولة بالسعر التوضيحي؛ بقية الملابس والإكسسوارات للتنسيق. الصورة مولّدة لكتالوج تجريبي وليست عرض بيع فعلي.`,
+  images: [
+    { source: item.source, label: 'صورة مولّدة · المنتج', kind: 'full' },
+    { source: item.source, label: 'قصاصة من الصورة · تفاصيل المنتج', kind: 'detail-crop', focus: 'center' },
+  ],
+  sellerNotes: ['منتج ومحل تجريبيان، ولا تتوفر مشتريات فعلية.', 'الصورة مولّدة بالذكاء الاصطناعي والسعر توضيحي.'],
+  comments: [],
+})));
+
+// One illustrative seller per city; these names do not imply real affiliations.
+const demoShopsByCity: Record<string, string> = {
+  Ramallah: 'دار الزيتون · تجريبي',
+  Bethlehem: 'خيوط الدار · تجريبي',
+  Tulkarm: 'دار البرتقال · تجريبي',
+  Jenin: 'خيوط المرج · تجريبي',
+  Hebron: 'دار الكرمة · تجريبي',
+  Qalqilya: 'خيوط البستان · تجريبي',
+};
+products.forEach(product => {
+  product.brand = demoShopsByCity[product.city] ?? `${product.brand} · تجريبي`;
+});
+
+export const shops = Object.values(demoShopsByCity);
 export const cities = ['All cities', ...westBankCities];
-export const garmentTypes = ['All pieces', 'أثواب تراثية'];
+export const garmentTypes = ['All pieces', 'أثواب تراثية', ...categoryProducts.map(item => item.type)];

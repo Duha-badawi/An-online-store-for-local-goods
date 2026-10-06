@@ -6,7 +6,7 @@ The user requested: “خلي الموديل فلسطينيات ولبسهم ت�
 
 **Why:** Explicit visual direction for this app.
 
-**How to apply:** New catalog imagery should follow this direction and remain varied across cities. Do not imply generated designs document specific regional embroidery traditions.
+**How to apply:** Women’s modeled catalog imagery should follow this direction and remain varied across cities. The user subsequently expanded the range beyond thobes to agal, qumbaz, blouses, trousers, skirts, bags, jackets and vests. Use appropriate standalone product photography for accessories and menswear. Do not imply generated designs document specific regional embroidery traditions.
 
 The user wants new products to appear while scrolling and previously specified not showing the same item for different cities.
 
