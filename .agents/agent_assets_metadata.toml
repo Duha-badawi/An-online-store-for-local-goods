@@ -1,0 +1,16 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "EjBPynvqUet88NBi1TG1S"
+uri = "file://generated-artifacts/project-demo/shein-palestine-demo.mp4"
+type = "video"
+title = "شي ان فلسطين — جولة تعريفية"
+description = "فيديو مدته نحو دقيقة، بدون صوت، مع شرح عربي وتسجيل فعلي للتصفح والفلاتر وتفاصيل المنتجات والمفضلة والسلة وتسجيل الدخول التجريبي. قابل للتنزيل بصيغة MP4."
+logical_id = "40f092f1-99e6-4189-9218-52ae9965c37f"
+content_hash = "sha256:c0e9f7e59c789d8085495322042b5e81784e1709fac11f5446f20db2cf776c49"
+size = 2202907
+mtime_ms = 1793188452131
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:538d65ab-9a99-4785-9b96-6abaacfb01cb/40f092f1-99e6-4189-9218-52ae9965c37f/93c78575-12bf-47a3-aece-baf776ebf018"
+storage_version_token = "1793188468521227"
+content_type = "video/mp4"
